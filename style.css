@@ -28,6 +28,21 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Subtle Film Grain Overlay for Awwwards Aesthetic */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 99999;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 .container {
@@ -53,9 +68,9 @@ body {
 }
 
 .cursor-outline {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--accent);
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   position: fixed;
   top: 0;
   left: 0;
@@ -63,7 +78,7 @@ body {
   z-index: 9998;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
 }
 
 /* ========== NAVBAR ========== */
@@ -120,10 +135,26 @@ body {
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--text);
+  transition: width 0.3s ease;
 }
 
 .nav-links a:hover {
   color: var(--text);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
 }
 
 .nav-toggle {
@@ -163,6 +194,11 @@ body {
   font-weight: 800;
   letter-spacing: -2px;
   margin: 0;
+  transition: transform 0.3s ease;
+}
+
+.hero-text-large h1:hover {
+  transform: translateX(10px);
 }
 
 .hero-text-large h1.outline {
@@ -191,11 +227,6 @@ body {
   gap: 20px;
 }
 
-.hero-socials {
-  display: flex;
-  gap: 24px;
-}
-
 .hero-socials a {
   text-decoration: none;
   transition: var(--transition);
@@ -213,7 +244,8 @@ body {
 .hero-socials a:hover {
   background: rgba(255, 255, 255, 0.08);
   color: var(--text);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--text);
 }
 
 .hero-socials .fa-2x {
@@ -258,6 +290,7 @@ body {
   padding: 16px 0;
   overflow: hidden;
   white-space: nowrap;
+  background: rgba(255, 255, 255, 0.01);
 }
 
 .marquee {
@@ -364,6 +397,7 @@ body {
   border: 1px solid var(--border);
   padding: 5px 12px;
   border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .work-btn {
@@ -379,6 +413,7 @@ body {
 
 .work-btn:hover {
   gap: 16px;
+  color: #fff;
 }
 
 .work-image-container {
@@ -391,15 +426,36 @@ body {
   justify-content: center;
   overflow: hidden;
   transition: var(--transition);
+  position: relative;
+}
+
+.work-image-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .work-image-container:hover {
-  border-color: var(--text);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.work-image-container:hover::before {
+  opacity: 1;
 }
 
 .work-image-placeholder i {
   font-size: 3rem;
   color: var(--border);
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.work-item:hover .work-image-placeholder i {
+  transform: scale(1.1);
+  color: var(--text);
 }
 
 /* ========== ABOUT SECTION ========== */
@@ -420,6 +476,11 @@ body {
 .large-p span {
   -webkit-text-stroke: 1px var(--text);
   color: transparent;
+  transition: color 0.3s ease;
+}
+
+.large-p span:hover {
+  color: var(--text);
 }
 
 .about-main-text p:not(.large-p) {
@@ -452,7 +513,13 @@ body {
 .detail-col li {
   font-size: 1rem;
   font-weight: 500;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.detail-col li:hover {
+  transform: translateX(6px);
+  color: #fff;
 }
 
 /* ========== CONTACT SECTION ========== */
@@ -491,9 +558,10 @@ body {
 }
 
 .contact-link-item:hover {
-  background-color: rgba(255, 255, 255, 0.02);
-  padding-left: 16px;
-  padding-right: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+  padding-left: 20px;
+  padding-right: 20px;
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .contact-link-item .label {
@@ -512,6 +580,12 @@ body {
 .contact-link-item i {
   font-size: 1.2rem;
   opacity: 0.5;
+  transition: transform 0.3s ease;
+}
+
+.contact-link-item:hover i {
+  transform: translateX(6px);
+  opacity: 1;
 }
 
 /* ========== FOOTER ========== */
